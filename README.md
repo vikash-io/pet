@@ -4,7 +4,9 @@ Mochi is a small offline kitten for Windows. The app starts with a white Persian
 
 ## Using the app
 
-Extract the entire Windows x64 ZIP and open **Mochi.exe**. Leave the other files in the same folder. The local build is unsigned.
+On Windows x64, download [**Mochi-Windows-x64.exe**](https://github.com/vikash-io/pet/releases/latest/download/Mochi-Windows-x64.exe) and double-click it. The kitten appears near the bottom right of your desktop. No installer or manual extraction is needed. The app is unsigned, so Windows may show a publisher warning.
+
+The launcher uses a temporary folder for its runtime and removes it when you quit. If you prefer the ZIP on the [releases page](https://github.com/vikash-io/pet/releases/latest), extract the whole folder and keep its files together when opening **Mochi.exe**.
 
 - Click, tap or right-click the kitten for the dropdown. Pick the heart for a paw wave and a meow. The speaker toggles sound.
 - **Feed**, **Milk** and **Play** start short activities. **Walk** takes the cat a few steps from its resting spot and back. Both automatic and manual walks stay inside the small pet area.
@@ -25,7 +27,10 @@ Use Node.js 24 LTS or later and npm. Run these commands from the project folder.
 | `npm run dev` | Start the browser preview at http://127.0.0.1:52742 |
 | `npm test` | Exercise the compact dropdown, care, persistence, a full walk and dragging in an isolated Electron profile |
 | `npm run build:win` | Create `dist/Mochi-Windows-x64.zip` with the Windows runtime and quick start guide |
+| `makensis scripts/portable.nsi` | After the Windows build, use NSIS 3 to bundle the same app as `dist/Mochi-Windows-x64.exe` |
 
 The desktop test requires a graphical session. The Windows build script uses PowerShell on Windows and the zip utility on macOS or Linux. The first build downloads the matching Electron runtime. Build output is excluded from Git.
+
+On Windows, run `pwsh -File tests/portable.ps1` to check that the EXE opens and closes from a folder containing only that file. The manual **Publish portable Windows app** workflow verifies the published ZIP against its pinned SHA-256, builds the EXE, runs this test and adds the EXE to the matching release. Update the ZIP checksum in the workflow for each new release.
 
 The [art notes](docs/art.md) describe the generated poses and scenery. The app renders discrete frames, including a six-frame walk cycle. [Nunito](app/assets/nunito-LICENSE.txt) is bundled under the SIL Open Font License.

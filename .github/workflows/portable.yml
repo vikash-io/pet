@@ -1,0 +1,48 @@
+name: Publish portable Windows app
+
+on: workflow_dispatch
+
+jobs:
+  portable:
+    if: github.ref == 'refs/heads/main'
+    runs-on: windows-2025
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        with:
+          persist-credentials: false
+
+      - name: Verify and unpack the released Windows build
+        run: |
+          $version = (Get-Content package.json -Raw | ConvertFrom-Json).version
+          $tag = "v$version"
+          "MOCHI_TAG=$tag" >> $env:GITHUB_ENV
+          $url = "https://github.com/$env:GITHUB_REPOSITORY/releases/download/$tag/Mochi-Windows-x64.zip"
+          Invoke-WebRequest $url -OutFile mochi.zip
+          if ((Get-FileHash mochi.zip).Hash -ne 'bc49332e603ecd95fc3ed7c5e50a0e126fccef4ade7b451f0b4a16d43caf51ba') {
+            throw 'The ZIP does not match the verified release build.'
+          }
+          Expand-Archive mochi.zip -DestinationPath dist
+
+      - name: Build portable EXE with NSIS
+        run: |
+          $url = 'https://github.com/electron-userland/electron-builder-binaries/releases/download/nsis%402.0.4/nsis-bundle-3.13.tar.gz'
+          Invoke-WebRequest $url -OutFile nsis.tar.gz
+          if ((Get-FileHash nsis.tar.gz).Hash -ne 'c18e9ad9684cf4c5bbd7b768cbf1b056d40771d7bd9ae1b513346452decf89d2') {
+            throw 'Unexpected NSIS checksum.'
+          }
+          tar -xzf nsis.tar.gz
+          if ($LASTEXITCODE) { throw 'Could not unpack NSIS.' }
+          .\nsis-bundle\makensis.cmd /WX scripts\portable.nsi
+
+      - name: Launch the standalone EXE and check the desktop window
+        run: .\tests\portable.ps1
+
+      - name: Add the tested EXE without replacing existing downloads
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          Get-FileHash dist\Mochi-Windows-x64.exe | Format-List
+          gh release upload $env:MOCHI_TAG dist\Mochi-Windows-x64.exe
