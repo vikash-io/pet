@@ -1,0 +1,14 @@
+Welcome home, Mochi!
+
+Extract the whole ZIP, keep the files together and open Mochi.exe.
+Click the kitten for a hello. Click its name to rename it or switch coats.
+Feed, Milk, Play and Walk each start an activity. Stop ends a walk early.
+Notes and To-do save automatically on this computer when you add or edit items.
+
+Click the monitor in the upper right to let the cat sit on your desktop.
+The kitten takes a few steps in place near its starting spot.
+Drag it to a new spot, or right-click for feeding, play, walks and the notebook.
+Double-click the kitten to return to the desk. You can also press Escape while
+the kitten has focus. Open Settings to turn off automatic walks.
+
+Mochi works offline. No account or installation is needed.

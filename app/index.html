@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' data:; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'"
+    />
+    <title>Mochi · Desktop cat</title>
+    <link rel="stylesheet" href="./style.css" />
+    <link rel="icon" href="./assets/hero.png" />
+  </head>
+  <body>
+    <main id="desk">
+      <header>
+        <button class="tile" id="profile" aria-label="Edit cat name and coat">
+          <span class="portrait"><canvas width="180" height="180"></canvas></span>
+          <span class="profile-info">
+            <span class="name"><span id="name">Mochi</span><span data-icon="pencil"></span></span>
+            <span id="hearts" aria-label="Five hearts"></span>
+          </span>
+        </button>
+        <section class="tools" aria-label="Controls">
+          <button
+            class="tile tool"
+            id="desktop"
+            title="Pop out onto your desktop"
+            aria-label="Desktop mode"
+            data-icon="desktop"
+            hidden
+          ></button>
+          <button
+            class="tile tool"
+            id="sound"
+            title="Mute sounds"
+            aria-label="Sound"
+            aria-pressed="true"
+            data-icon="sound"
+          ></button>
+          <button
+            class="tile tool"
+            id="settings"
+            title="Settings"
+            aria-label="Settings"
+            data-icon="settings"
+          ></button>
+        </section>
+      </header>
+      <div id="buddy">
+        <div class="shadow"></div>
+        <button id="pet" aria-label="Pet Mochi"><canvas width="1400" height="1000"></canvas></button>
+        <div id="bubble" aria-hidden="true"><span data-icon="heart"></span></div>
+      </div>
+      <nav aria-label="Cat care and notebook">
+        <button class="tile action" data-action="feed" data-icon="feed">Feed</button>
+        <button class="tile action" data-action="milk" data-icon="milk">Milk</button>
+        <button class="tile action" data-action="play" data-icon="play">Play</button>
+        <button class="tile action" data-action="walk" data-icon="walk"><span>Walk</span></button>
+        <button class="tile action" data-action="notes" data-icon="notes">Notes</button>
+        <button class="tile action" data-action="todo" data-icon="todo">To-do</button>
+      </nav>
+      <div class="sr" role="status" aria-live="polite"></div>
+    </main>
+    <dialog id="panel" aria-labelledby="panelTitle">
+      <div class="tile panel-body">
+        <div class="panel-heading">
+          <h1 id="panelTitle"></h1>
+          <button class="icon-button" id="close" data-icon="close" aria-label="Close"></button>
+        </div>
+        <section id="content"></section>
+      </div>
+    </dialog>
+    <template id="preferences">
+      <form class="preferences">
+        <label>Cat’s name<input name="catName" required maxlength="18" autocomplete="off" /></label>
+        <fieldset>
+          <legend>Coat</legend>
+          <div class="coats">
+            <label
+              ><input type="radio" name="coat" value="white" /><canvas width="180" height="180"></canvas
+              >White Persian</label
+            >
+            <label
+              ><input type="radio" name="coat" value="ginger" /><canvas width="180" height="180"></canvas
+              >Ginger</label
+            >
+          </div>
+        </fieldset>
+        <label class="toggle">Take short strolls nearby<input type="checkbox" name="roam" /></label>
+        <button class="tile primary" type="submit">Save</button>
+      </form>
+    </template>
+    <template id="organizer">
+      <form class="entry"></form>
+      <div class="items"></div>
+    </template>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
