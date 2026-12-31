@@ -13,64 +13,65 @@
   </head>
   <body>
     <main id="desk">
-      <header>
-        <button class="tile" id="profile" aria-label="Edit cat name and coat">
-          <span class="portrait"><canvas width="180" height="180"></canvas></span>
-          <span class="profile-info">
-            <span class="name"><span id="name">Mochi</span><span data-icon="pencil"></span></span>
-            <span id="hearts" aria-label="Five hearts"></span>
-          </span>
+      <div id="buddy">
+        <div class="shadow"></div>
+        <button id="pet" aria-label="Mochi options" aria-controls="dropdown" aria-expanded="false">
+          <canvas width="1400" height="1000"></canvas>
         </button>
-        <section class="tools" aria-label="Controls">
+        <button id="name-tag" aria-controls="dropdown" aria-expanded="false">
+          <span data-icon="heart"></span><span id="name"></span><span data-icon="down"></span>
+        </button>
+      </div>
+      <div class="sr" role="status" aria-live="polite"></div>
+    </main>
+    <aside id="dropdown" aria-label="Cat options" hidden>
+      <div id="menu">
+        <header>
+          <button id="profile" aria-label="Edit cat name and coat">
+            <span class="portrait"><canvas width="180" height="180"></canvas></span>
+            <span id="menu-name"></span>
+          </button>
           <button
-            class="tile tool"
-            id="desktop"
-            title="Pop out onto your desktop"
-            aria-label="Desktop mode"
-            data-icon="desktop"
-            hidden
+            class="icon-button"
+            id="affection"
+            title="Pet Mochi"
+            aria-label="Pet Mochi"
+            data-icon="heart"
           ></button>
           <button
-            class="tile tool"
+            class="icon-button"
             id="sound"
             title="Mute sounds"
             aria-label="Sound"
             aria-pressed="true"
-            data-icon="sound"
           ></button>
           <button
-            class="tile tool"
+            class="icon-button"
             id="settings"
             title="Settings"
             aria-label="Settings"
             data-icon="settings"
           ></button>
-        </section>
-      </header>
-      <div id="buddy">
-        <div class="shadow"></div>
-        <button id="pet" aria-label="Pet Mochi"><canvas width="1400" height="1000"></canvas></button>
-        <div id="bubble" aria-hidden="true"><span data-icon="heart"></span></div>
+          <button class="icon-button close" data-icon="close" aria-label="Close"></button>
+        </header>
+        <nav aria-label="Cat care and notebook">
+          <button data-action="feed" data-icon="feed">Feed</button>
+          <button data-action="milk" data-icon="milk">Milk</button>
+          <button data-action="play" data-icon="play">Play</button>
+          <button data-action="walk" data-icon="walk"><span>Walk</span></button>
+          <button data-action="notes" data-icon="notes">Notes</button>
+          <button data-action="todo" data-icon="todo">To-do</button>
+        </nav>
       </div>
-      <nav aria-label="Cat care and notebook">
-        <button class="tile action" data-action="feed" data-icon="feed">Feed</button>
-        <button class="tile action" data-action="milk" data-icon="milk">Milk</button>
-        <button class="tile action" data-action="play" data-icon="play">Play</button>
-        <button class="tile action" data-action="walk" data-icon="walk"><span>Walk</span></button>
-        <button class="tile action" data-action="notes" data-icon="notes">Notes</button>
-        <button class="tile action" data-action="todo" data-icon="todo">To-do</button>
-      </nav>
-      <div class="sr" role="status" aria-live="polite"></div>
-    </main>
-    <dialog id="panel" aria-labelledby="panelTitle">
-      <div class="tile panel-body">
-        <div class="panel-heading">
+      <section id="panel" aria-labelledby="panelTitle" hidden>
+        <header>
+          <button class="icon-button" id="back" data-icon="back" aria-label="Back"></button>
           <h1 id="panelTitle"></h1>
-          <button class="icon-button" id="close" data-icon="close" aria-label="Close"></button>
-        </div>
-        <section id="content"></section>
-      </div>
-    </dialog>
+          <button class="icon-button close" data-icon="close" aria-label="Close"></button>
+        </header>
+        <div id="content"></div>
+      </section>
+    </aside>
     <template id="preferences">
       <form class="preferences">
         <label>Cat’s name<input name="catName" required maxlength="18" autocomplete="off" /></label>
@@ -88,7 +89,10 @@
           </div>
         </fieldset>
         <label class="toggle">Take short strolls nearby<input type="checkbox" name="roam" /></label>
-        <button class="tile primary" type="submit">Save</button>
+        <div class="settings-actions">
+          <button id="quit" type="button" hidden>Quit app</button>
+          <button class="primary" type="submit">Save</button>
+        </div>
       </form>
     </template>
     <template id="organizer">

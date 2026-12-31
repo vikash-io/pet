@@ -4,12 +4,6 @@ import { icon } from './icons.js'
 const panel = document.querySelector('#panel')
 const content = panel.querySelector('#content')
 const titles = { settings: 'Settings', notes: 'Notes', todo: 'To-do' }
-const close = () => panel.close()
-panel.querySelector('#close').onclick = close
-panel.onclick = (e) => {
-  if (e.target === panel) close()
-}
-
 function button(label, action, kind = '') {
   const el = document.createElement('button')
   el.type = 'button'
@@ -26,13 +20,19 @@ function button(label, action, kind = '') {
   return el
 }
 
-export function showPanel(which, { portrait, refresh, celebrate }) {
+export function showPanel(which, { portrait, refresh, celebrate, close }) {
   const prefs = which === 'settings'
   const template = document.querySelector(prefs ? '#preferences' : '#organizer')
   panel.querySelector('h1').replaceChildren(icon(which), titles[which])
   content.replaceChildren(template.content.cloneNode(true))
+  panel.hidden = false
   const form = content.querySelector('form')
   if (prefs) {
+    if (window.mochi) {
+      const quit = form.querySelector('#quit')
+      quit.hidden = false
+      quit.onclick = () => window.mochi.quit()
+    }
     const { catName, coat, roam } = form.elements
     catName.value = data.name
     coat.value = data.coat
@@ -57,7 +57,7 @@ export function showPanel(which, { portrait, refresh, celebrate }) {
   } else {
     organizer(which, form, celebrate)
   }
-  panel.showModal()
+
   if (!prefs) form.querySelector('textarea,input').focus()
 }
 
@@ -72,7 +72,7 @@ function organizer(which, form, celebrate) {
   input.maxLength = tasks ? 240 : 4000
   input.required = true
   const add = button('Add')
-  add.className = 'primary tile'
+  add.className = 'primary'
   add.type = 'submit'
   const cancel = button('Cancel', () => reset())
   form.append(input, add, cancel)

@@ -28,7 +28,9 @@ function strides(photo) {
   return strideCache.get(photo)
 }
 export function prepare(coat) {
-  return Promise.all(['hero', 'care', 'walk', 'moods'].map((kind) => image(file(coat, kind)).decode()))
+  return Promise.all(
+    ['hero', 'blink', 'care', 'walk', 'moods'].map((kind) => image(file(coat, kind)).decode()),
+  )
 }
 export function portrait(canvas, coat) {
   const img = image(file(coat, 'hero'))
@@ -79,7 +81,8 @@ export function drawCat(ctx, coat, pose, frame, direction = 1) {
     ctx.beginPath()
     ctx.ellipse(663, 276, 157, 57, 0.14, 0, Math.PI * 2)
     ctx.clip()
-    ctx.drawImage(photo, x, y, w, h, 149, 0, 1000, 1000)
+    const closed = image(file(coat, 'blink'))
+    if (closed.naturalWidth) ctx.drawImage(closed, 200, 0, 1000, 1000)
     ctx.restore()
     return
   }

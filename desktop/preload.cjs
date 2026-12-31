@@ -1,9 +1,8 @@
 const { contextBridge, ipcRenderer } = require('electron')
-
 contextBridge.exposeInMainWorld('mochi', {
-  pop: () => ipcRenderer.send('pop'),
-  restore: () => ipcRenderer.send('restore'),
+  dropdown: (open) => ipcRenderer.send('dropdown', open),
+  onLayout: (fn) => ipcRenderer.on('layout', (_, position) => fn(position)),
   grab: () => ipcRenderer.send('grab'),
   drag: (x, y) => ipcRenderer.send('drag', x, y),
-  onAction: (fn) => ipcRenderer.on('action', (_, action) => fn(action)),
+  quit: () => ipcRenderer.send('quit'),
 })
